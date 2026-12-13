@@ -1,0 +1,1079 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>눕지마 · 허락해 줄 사람</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #F6EDDC;
+    --card: #FFFDF9;
+    --soft: #F7EFE1;
+    --ink: #3A261E;
+    --muted: #7A6356;
+    --line: #E4D7C5;
+    --accent: #F49D6E;
+    --accent-dark: #E88956;
+    --yellow: #FEF3C7;
+    --mint: #E2F2EA;
+    --rose: #FFE4E6;
+    --font-display: 'Jua', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-image: radial-gradient(rgba(58, 38, 30, 0.06) 1.2px, transparent 1.2px);
+    background-size: 18px 18px;
+    padding: 18px 14px 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 4px 0 16px;
+  }
+
+  .brand-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    background: var(--card);
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    box-shadow: 0 3px 0 var(--ink);
+    font-family: var(--font-display);
+    font-size: 16px;
+    letter-spacing: 0.2px;
+  }
+
+  .brand-sub {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .card {
+    background: var(--card);
+    border: 2.5px solid var(--ink);
+    border-radius: 24px;
+    box-shadow: 0 6px 0 var(--ink);
+    padding: 24px 20px;
+  }
+
+  .center {
+    text-align: center;
+  }
+
+  .avatar {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    background: var(--yellow);
+    border: 2.5px solid var(--ink);
+    box-shadow: 0 3px 0 var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    line-height: 1;
+  }
+
+  .avatar.mint { background: var(--mint); }
+  .avatar.rose { background: var(--rose); }
+  .avatar.soft { background: var(--soft); }
+
+  .badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1.8px solid var(--ink);
+    background: var(--yellow);
+    font-family: var(--font-display);
+    font-size: 13px;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+
+  .badge.mint { background: var(--mint); }
+  .badge.rose { background: var(--rose); }
+  .badge.soft { background: var(--soft); }
+
+  h1 {
+    margin: 0 0 10px;
+    font-family: var(--font-display);
+    font-size: 22px;
+    line-height: 1.32;
+    font-weight: 400;
+    word-break: keep-all;
+  }
+
+  .desc {
+    margin: 0 0 16px;
+    font-size: 14.5px;
+    color: var(--muted);
+    word-break: keep-all;
+  }
+
+  .note-box {
+    background: var(--soft);
+    border: 1.8px solid var(--line);
+    border-radius: 16px;
+    padding: 13px 14px;
+    font-size: 13.5px;
+    color: var(--ink);
+    word-break: keep-all;
+    margin-bottom: 18px;
+  }
+
+  .note-box.warn {
+    background: #FFF6E5;
+    border-color: #E6B980;
+  }
+
+  .note-box ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+
+  .note-box li + li {
+    margin-top: 6px;
+  }
+
+  .info-list {
+    background: var(--soft);
+    border: 2px solid var(--ink);
+    border-radius: 16px;
+    padding: 14px 15px;
+    margin-bottom: 16px;
+  }
+
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    padding: 6px 0;
+    font-size: 14px;
+  }
+
+  .info-row + .info-row {
+    border-top: 1.5px dashed #D8C9B6;
+  }
+
+  .info-k {
+    color: var(--muted);
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .info-v {
+    font-family: var(--font-display);
+    font-size: 16px;
+    color: var(--ink);
+    text-align: right;
+    word-break: keep-all;
+  }
+
+  .reason-box {
+    background: #FFF8EC;
+    border: 2px dashed #C7B299;
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    font-size: 14.5px;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+
+  .reason-label {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 4px;
+    font-weight: 700;
+  }
+
+  .field {
+    margin-bottom: 16px;
+    text-align: left;
+  }
+
+  .field-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+
+  .field label {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .counter {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .input {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 15px;
+    font-family: var(--font-body);
+    color: var(--ink);
+    background: var(--card);
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    outline: none;
+    transition: box-shadow 0.12s ease;
+  }
+
+  .input:focus {
+    box-shadow: 0 0 0 3px rgba(244, 157, 110, 0.35);
+  }
+
+  .input::placeholder {
+    color: #A89485;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .chip {
+    appearance: none;
+    background: var(--soft);
+    color: var(--ink);
+    border: 1.5px solid #CBB9A5;
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 12.5px;
+    font-family: var(--font-body);
+    cursor: pointer;
+  }
+
+  .chip:active {
+    background: var(--yellow);
+    border-color: var(--ink);
+  }
+
+  .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 6px;
+  }
+
+  .btn {
+    appearance: none;
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 16px;
+    border: 2.5px solid var(--ink);
+    font-family: var(--font-display);
+    font-size: 16.5px;
+    line-height: 1.25;
+    color: var(--ink);
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--ink);
+    transition: transform 0.08s ease, box-shadow 0.08s ease, opacity 0.12s ease;
+    word-break: keep-all;
+  }
+
+  .btn:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 var(--ink);
+  }
+
+  .btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: var(--accent-dark);
+  }
+
+  .btn-secondary {
+    background: var(--card);
+    box-shadow: 0 3px 0 var(--ink);
+    font-size: 15.5px;
+  }
+
+  .btn-soft {
+    background: var(--soft);
+    box-shadow: 0 3px 0 var(--ink);
+    font-size: 15px;
+  }
+
+  .inline-error {
+    margin-top: 12px;
+    padding: 11px 13px;
+    border-radius: 12px;
+    background: var(--rose);
+    border: 1.8px solid var(--ink);
+    font-size: 13.5px;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+
+  .cheer-bubble {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 14px;
+    background: var(--yellow);
+    border: 2px solid var(--ink);
+    border-radius: 16px;
+    font-size: 14.5px;
+    word-break: keep-all;
+  }
+
+  .foot {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .spinner {
+    width: 38px;
+    height: 38px;
+    margin: 6px auto 14px;
+    border: 3.5px solid var(--line);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.85s linear infinite;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(58, 38, 30, 0.52);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    z-index: 50;
+  }
+
+  .modal {
+    width: 100%;
+    max-width: 360px;
+    background: var(--card);
+    border: 2.5px solid var(--ink);
+    border-radius: 22px;
+    box-shadow: 0 6px 0 var(--ink);
+    padding: 22px 18px 18px;
+    text-align: center;
+  }
+
+  .modal h2 {
+    margin: 0 0 8px;
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 400;
+    word-break: keep-all;
+  }
+
+  .modal p {
+    margin: 0 0 16px;
+    font-size: 14px;
+    color: var(--muted);
+    word-break: keep-all;
+  }
+
+  .modal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  @media (max-width: 360px) {
+    body { padding: 14px 10px 28px; }
+    .card { padding: 20px 15px; border-radius: 20px; }
+    h1 { font-size: 20px; }
+    .btn { padding: 13px 12px; font-size: 15.5px; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand">
+      <div class="brand-pill">
+        <span>📝</span>
+        <span>눕지마</span>
+        <span class="brand-sub">· 허락해 줄 사람</span>
+      </div>
+    </div>
+    <main id="app" class="card" aria-live="polite"></main>
+    <div class="foot">공부하다 흔들리는 순간을 함께 잡아 줘요</div>
+  </div>
+
+<script>
+(function () {
+  'use strict';
+
+  var SUPABASE_URL = 'https://aqpharatgvzcistiscsw.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_QguEzK8HUDF2BbSIpoMp7Q_BVezk_np';
+  var STORAGE_KEY = 'nupjima_g';
+
+  var ANIMAL_EMOJI = {
+    BEAR: '🐻',
+    CAT: '🐱',
+    RABBIT: '🐰',
+    HAMSTER: '🐹',
+    DOG: '🐶',
+    CAPYBARA: '🦫',
+    DUCK: '🦆',
+    FROG: '🐸',
+    QUOKKA: '🦘',
+    OTTER: '🦦'
+  };
+
+  var KIND_INFO = {
+    EMERGENCY: { badge: '긴급 탈출 요청', title: '책상 카드 없이 폰 잠금을 풀려고 해요' },
+    HALF: { badge: '일찍 끝내기 요청', title: '약속한 시간보다 일찍 끝내려고 해요' },
+    FULL: { badge: '오늘 쉬기 요청', title: '오늘 공부를 여기서 그만하려고 해요' },
+    NIGHT: { badge: '밤 잠금 풀기 요청', title: '잠잘 시간 잠금을 풀려고 해요' }
+  };
+
+  var CHEER_PRESETS = [
+    '조금만 더 힘내!',
+    '오늘 약속 지켜 보자!',
+    '물 한 잔 마시고 다시 앉자!'
+  ];
+
+  var root = document.getElementById('app');
+
+  function el(tag, attrs, children) {
+    var node = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        var v = attrs[k];
+        if (v === null || v === undefined) return;
+        if (k === 'className') node.className = v;
+        else if (k === 'text') node.textContent = v;
+        else if (k.indexOf('on') === 0 && typeof v === 'function') {
+          node.addEventListener(k.slice(2).toLowerCase(), v);
+        } else {
+          node.setAttribute(k, String(v));
+        }
+      });
+    }
+    if (children) {
+      (Array.isArray(children) ? children : [children]).forEach(function (child) {
+        if (child === null || child === undefined || child === false) return;
+        if (typeof child === 'string') node.appendChild(document.createTextNode(child));
+        else node.appendChild(child);
+      });
+    }
+    return node;
+  }
+
+  function render(nodes) {
+    while (root.firstChild) root.removeChild(root.firstChild);
+    (Array.isArray(nodes) ? nodes : [nodes]).forEach(function (n) {
+      if (n) root.appendChild(n);
+    });
+  }
+
+  function animalOf(code) {
+    return ANIMAL_EMOJI[code] || '🐰';
+  }
+
+  function nickOf(name) {
+    var s = typeof name === 'string' ? name.trim() : '';
+    return s || '친구';
+  }
+
+  function fmtHM(ms) {
+    var n = Number(ms);
+    if (!isFinite(n) || n < 0) n = 0;
+    var m = Math.floor(n / 60000);
+    if (m < 60) return m + '분';
+    var h = Math.floor(m / 60);
+    var rem = m % 60;
+    return rem ? h + '시간 ' + rem + '분' : h + '시간';
+  }
+
+  function fmtPromiseUntil(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    var h = d.getHours();
+    var m = d.getMinutes();
+    var period = h === 0 ? '밤' : h < 6 ? '새벽' : h < 12 ? '오전' : '오후';
+    var h12 = h % 12 || 12;
+    var mm = m < 10 ? '0' + m : String(m);
+    var now = new Date();
+    var sameDay = d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+    var tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    var isTomorrow = d.getFullYear() === tomorrow.getFullYear() && d.getMonth() === tomorrow.getMonth() && d.getDate() === tomorrow.getDate();
+    var dayPrefix = sameDay ? '' : isTomorrow ? '내일 ' : (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ';
+    return dayPrefix + period + ' ' + h12 + ':' + mm;
+  }
+
+  function loadSecrets() {
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return [];
+      var parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return [];
+      return parsed.filter(function (x) { return typeof x === 'string' && x.length > 0; });
+    } catch (_e) {
+      return [];
+    }
+  }
+
+  function saveSecret(secret) {
+    try {
+      var list = loadSecrets();
+      if (list.indexOf(secret) === -1) list.push(secret);
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      var verify = window.localStorage.getItem(STORAGE_KEY);
+      return !!verify && verify.indexOf(secret) !== -1;
+    } catch (_e) {
+      return false;
+    }
+  }
+
+  function rpc(fn, body) {
+    var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, 12000) : null;
+    var opts = {
+      method: 'POST',
+      headers: {
+        apikey: SUPABASE_KEY,
+        Authorization: 'Bearer ' + SUPABASE_KEY,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(body || {})
+    };
+    if (controller) opts.signal = controller.signal;
+
+    return fetch(SUPABASE_URL + '/rest/v1/rpc/' + fn, opts)
+      .then(function (res) {
+        if (timer) clearTimeout(timer);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.text();
+      })
+      .then(function (txt) {
+        return txt ? JSON.parse(txt) : null;
+      })
+      .catch(function (err) {
+        if (timer) clearTimeout(timer);
+        throw err;
+      });
+  }
+
+  function showLoading() {
+    render(el('div', { className: 'center' }, [
+      el('div', { className: 'spinner' }),
+      el('h1', { text: '잠시만 기다려 주세요…' }),
+      el('p', { className: 'desc', text: '내용을 불러오고 있어요.' })
+    ]));
+  }
+
+  function showStatus(opts) {
+    render(el('div', { className: 'center' }, [
+      el('div', { className: 'avatar ' + (opts.tone || 'soft'), text: opts.emoji || '📝' }),
+      opts.badge ? el('div', { className: 'badge ' + (opts.tone || 'soft'), text: opts.badge }) : null,
+      el('h1', { text: opts.title }),
+      el('p', { className: 'desc', text: opts.body }),
+      opts.extra || null,
+      opts.note ? el('div', { className: 'note-box ' + (opts.noteTone || ''), text: opts.note }) : null,
+      opts.action ? el('div', { className: 'actions' }, [opts.action]) : null
+    ]));
+  }
+
+  function showNetworkError(retryFn) {
+    showStatus({
+      emoji: '📡',
+      tone: 'rose',
+      title: '연결이 잠깐 끊겼어요',
+      body: '인터넷 상태를 확인한 뒤 다시 열어 주세요.',
+      action: el('button', {
+        type: 'button',
+        className: 'btn btn-primary',
+        text: '다시 불러오기',
+        onClick: retryFn
+      })
+    });
+  }
+
+  function showLanding() {
+    showStatus({
+      emoji: '🤝',
+      tone: 'yellow',
+      title: '카톡으로 받은 링크로 들어와 주세요',
+      body: '친구가 보낸 연결 링크나 허락 요청 링크를 누르면 이 화면에서 바로 답할 수 있어요.'
+    });
+  }
+
+  // ── 1) 연결 초대 수락 (?g=토큰) ──
+  function runInvite(token) {
+    showLoading();
+    rpc('fs_guardian_invite_view', { p_token: token })
+      .then(function (data) {
+        if (!data) {
+          showStatus({
+            emoji: '⏳',
+            tone: 'soft',
+            badge: '링크가 닫혔어요',
+            title: '이 초대 링크는 더 이상 쓸 수 없어요',
+            body: '이미 수락했거나, 만든 지 3일이 지나 링크가 닫혔어요. 연결이 필요하면 새 링크를 다시 보내 달라고 해 주세요.'
+          });
+          return;
+        }
+        renderInviteForm(token, data);
+      })
+      .catch(function () {
+        showNetworkError(function () { runInvite(token); });
+      });
+  }
+
+  function renderInviteForm(token, data) {
+    var nick = nickOf(data.nickname);
+    var nameInput = el('input', {
+      id: 'guardian-name',
+      className: 'input',
+      type: 'text',
+      maxlength: '20',
+      autocomplete: 'nickname',
+      placeholder: '이름이나 관계 (예: 엄마, 민수, 짝꿍)'
+    });
+    var counter = el('span', { className: 'counter', text: '0/20' });
+    var errSlot = el('div');
+    var submitBtn = el('button', {
+      type: 'submit',
+      className: 'btn btn-primary',
+      text: '수락하기'
+    });
+
+    nameInput.addEventListener('input', function () {
+      if (nameInput.value.length > 20) nameInput.value = nameInput.value.slice(0, 20);
+      counter.textContent = nameInput.value.length + '/20';
+    });
+
+    var form = el('form', {
+      onSubmit: function (e) {
+        e.preventDefault();
+        while (errSlot.firstChild) errSlot.removeChild(errSlot.firstChild);
+        submitBtn.disabled = true;
+        submitBtn.textContent = '연결하고 있어요…';
+
+        var nameVal = nameInput.value.trim().slice(0, 20);
+        rpc('fs_guardian_accept', { p_token: token, p_name: nameVal })
+          .then(function (secret) {
+            if (!secret) {
+              showStatus({
+                emoji: '⏳',
+                tone: 'soft',
+                badge: '링크가 닫혔어요',
+                title: '이 초대 링크는 더 이상 쓸 수 없어요',
+                body: '이미 수락했거나 시간이 지났어요. 새 링크를 다시 보내 달라고 해 주세요.'
+              });
+              return;
+            }
+            var saved = saveSecret(secret);
+            showStatus({
+              emoji: saved ? '🎉' : '⚠️',
+              tone: saved ? 'mint' : 'rose',
+              badge: saved ? '연결했어요' : '저장 확인이 필요해요',
+              title: saved ? '이제 허락해 줄 사람이 되었어요!' : '연결은 되었지만 이 창에 저장하지 못했어요',
+              body: saved
+                ? nick + '님이 공부하다 쉬고 싶을 때 카톡으로 허락을 부탁할 거예요.'
+                : '사생활 보호 모드이거나 저장이 막힌 창일 수 있어요. 기본 인터넷 앱에서 새 링크로 다시 연결해 주세요.',
+              note: saved
+                ? '앞으로 이 휴대폰으로 온 허락 요청에서만 답할 수 있어요. 인터넷 기록을 지우면 다시 연결해야 해요.'
+                : '지금 창은 기록이 남지 않아 나중에 허락 요청에 답하기 어려울 수 있어요.',
+              noteTone: saved ? '' : 'warn'
+            });
+          })
+          .catch(function () {
+            submitBtn.disabled = false;
+            submitBtn.textContent = '수락하기';
+            errSlot.appendChild(el('div', {
+              className: 'inline-error',
+              text: '연결이 잠깐 끊겼어요. 잠시 뒤 다시 눌러 주세요.'
+            }));
+          });
+      }
+    }, [
+      el('div', { className: 'field' }, [
+        el('div', { className: 'field-head' }, [
+          el('label', { for: 'guardian-name', text: '어떻게 불리면 좋을까요?' }),
+          counter
+        ]),
+        nameInput
+      ]),
+      el('div', { className: 'actions' }, [submitBtn]),
+      errSlot
+    ]);
+
+    render([
+      el('div', { className: 'center' }, [
+        el('div', { className: 'avatar', text: animalOf(data.animal) }),
+        el('div', { className: 'badge', text: '허락해 줄 사람 초대' }),
+        el('h1', { text: nick + '님이 도움을 부탁했어요' }),
+        el('p', {
+          className: 'desc',
+          text: nick + '님이 공부하다 마음이 약해질 때 잡아 줄 사람으로 초대했어요. 앱을 따로 깔지 않아도 괜찮아요.'
+        })
+      ]),
+      el('div', { className: 'note-box' }, [
+        el('ul', null, [
+          el('li', { text: '나중에 카톡으로 쉬어도 될지 물어보는 링크가 오면, 오늘만 허락해 줄지 조금만 더 힘내라고 돌려보낼지 골라 주시면 돼요.' }),
+          el('li', { text: '지금 수락하는 이 휴대폰의 인터넷 창에서만 앞으로 답할 수 있어요.' })
+        ])
+      ]),
+      form
+    ]);
+  }
+
+  // ── 2) 중도 퇴실·긴급 탈출 허락 요청 (?r=토큰) ──
+  function runRequest(token) {
+    showLoading();
+    rpc('fs_exit_request_view', { p_token: token })
+      .then(function (data) {
+        if (!data) {
+          showStatus({
+            emoji: '🔍',
+            tone: 'soft',
+            title: '요청을 찾을 수 없어요',
+            body: '링크가 맞는지 다시 확인해 주세요.'
+          });
+          return;
+        }
+        var nick = nickOf(data.nickname);
+        if (data.status !== 'PENDING') {
+          showDoneStatus(data.status, nick, data.animal, data.cheer);
+          return;
+        }
+        if (data.expired) {
+          showExpiredStatus();
+          return;
+        }
+        renderRequestCard(token, data);
+      })
+      .catch(function () {
+        showNetworkError(function () { runRequest(token); });
+      });
+  }
+
+  function showDoneStatus(status, nick, animal, cheer) {
+    if (status === 'APPROVED' || status === 'USED') {
+      showStatus({
+        emoji: animalOf(animal),
+        tone: 'mint',
+        badge: '이미 답했어요',
+        title: '오늘만 쉬게 허락해 주셨어요',
+        body: nick + '님이 오늘 쉬도록 이미 허락해 주셨어요. 이 창은 닫으셔도 돼요.'
+      });
+    } else if (status === 'DECLINED') {
+      showStatus({
+        emoji: animalOf(animal),
+        tone: 'yellow',
+        badge: '이미 답했어요',
+        title: '응원하며 돌려보내셨어요',
+        body: nick + '님에게 조금만 더 힘내라고 이미 답해 주셨어요. 이 창은 닫으셔도 돼요.',
+        extra: cheer ? el('div', { className: 'cheer-bubble', text: '“' + cheer + '”' }) : null
+      });
+    } else {
+      showStatus({
+        emoji: animalOf(animal),
+        tone: 'soft',
+        badge: '요청이 취소되었어요',
+        title: nick + '님이 요청을 취소했어요',
+        body: '마음을 다잡고 다시 공부하기로 했나 봐요. 이 창은 닫으셔도 돼요.'
+      });
+    }
+  }
+
+  function showExpiredStatus() {
+    showStatus({
+      emoji: '⏰',
+      tone: 'soft',
+      badge: '시간이 지났어요',
+      title: '6시간이 지나 요청이 닫혔어요',
+      body: '요청한 지 6시간이 지나 더 이상 답할 수 없어요. 아직 필요하다면 새 요청을 보내 달라고 해 주세요.'
+    });
+  }
+
+  function openApproveConfirm(nick, onConfirm) {
+    var backdrop = el('div', { className: 'modal-backdrop', role: 'dialog', 'aria-modal': 'true' });
+    function close() {
+      if (backdrop.parentNode) backdrop.parentNode.removeChild(backdrop);
+    }
+    backdrop.addEventListener('click', function (e) {
+      if (e.target === backdrop) close();
+    });
+    var modal = el('div', { className: 'modal' }, [
+      el('h2', { text: '오늘만 쉬게 허락해 줄까요?' }),
+      el('p', { text: '허락하면 ' + nick + '님의 폰 잠금이 바로 풀려요. 한 번 누르면 되돌릴 수 없어요.' }),
+      el('div', { className: 'modal-actions' }, [
+        el('button', {
+          type: 'button',
+          className: 'btn btn-primary',
+          text: '네, 오늘만 허락할게요',
+          onClick: function () {
+            close();
+            onConfirm();
+          }
+        }),
+        el('button', {
+          type: 'button',
+          className: 'btn btn-soft',
+          text: '다시 생각해 볼게요',
+          onClick: close
+        })
+      ])
+    ]);
+    backdrop.appendChild(modal);
+    document.body.appendChild(backdrop);
+  }
+
+  function tryAnswerSequential(token, secrets, idx, approve, cheer) {
+    var secret = idx < secrets.length ? secrets[idx] : '';
+    return rpc('fs_exit_request_answer', {
+      p_token: token,
+      p_secret: secret,
+      p_approve: approve,
+      p_cheer: approve ? '' : cheer
+    }).then(function (res) {
+      if (!res) return { ok: false, why: 'ERROR' };
+      if (res.ok) return res;
+      if (res.why === 'NOT_GUARDIAN' && idx + 1 < secrets.length) {
+        return tryAnswerSequential(token, secrets, idx + 1, approve, cheer);
+      }
+      return res;
+    });
+  }
+
+  function renderRequestCard(token, data) {
+    var nick = nickOf(data.nickname);
+    var kind = KIND_INFO[data.kind] || { badge: '허락 요청', title: '중간에 쉬고 싶다고 해요' };
+    var untilText = fmtPromiseUntil(data.promise_until);
+    var focusText = fmtHM(data.focus_ms);
+    var reasonText = typeof data.reason === 'string' ? data.reason.trim() : '';
+
+    var infoRows = [
+      el('div', { className: 'info-row' }, [
+        el('span', { className: 'info-k', text: '지금까지 공부한 시간' }),
+        el('span', { className: 'info-v', text: focusText })
+      ])
+    ];
+    if (untilText) {
+      infoRows.push(el('div', { className: 'info-row' }, [
+        el('span', { className: 'info-k', text: '오늘 약속한 끝 시각' }),
+        el('span', { className: 'info-v', text: untilText })
+      ]));
+    }
+
+    var cheerInput = el('input', {
+      id: 'cheer-input',
+      className: 'input',
+      type: 'text',
+      maxlength: '40',
+      placeholder: '예: 30분만 더 버텨 보자!'
+    });
+    var cheerCounter = el('span', { className: 'counter', text: '0/40' });
+    cheerInput.addEventListener('input', function () {
+      if (cheerInput.value.length > 40) cheerInput.value = cheerInput.value.slice(0, 40);
+      cheerCounter.textContent = cheerInput.value.length + '/40';
+    });
+
+    var chipRow = el('div', { className: 'chips' }, CHEER_PRESETS.map(function (txt) {
+      return el('button', {
+        type: 'button',
+        className: 'chip',
+        text: txt,
+        onClick: function () {
+          cheerInput.value = txt;
+          cheerCounter.textContent = txt.length + '/40';
+        }
+      });
+    }));
+
+    var errSlot = el('div');
+    var declineBtn = el('button', {
+      type: 'button',
+      className: 'btn btn-primary',
+      text: '조금만 더 힘내라고 돌려보내기'
+    });
+    var approveBtn = el('button', {
+      type: 'button',
+      className: 'btn btn-secondary',
+      text: '오늘만 쉬게 허락해 주기'
+    });
+
+    var busy = false;
+    function setBusy(on) {
+      busy = on;
+      declineBtn.disabled = on;
+      approveBtn.disabled = on;
+      cheerInput.disabled = on;
+      declineBtn.textContent = on ? '마음을 전하고 있어요…' : '조금만 더 힘내라고 돌려보내기';
+    }
+
+    function submitAnswer(approve) {
+      if (busy) return;
+      while (errSlot.firstChild) errSlot.removeChild(errSlot.firstChild);
+      setBusy(true);
+      var cheerVal = approve ? '' : cheerInput.value.trim().slice(0, 40);
+      var secrets = loadSecrets();
+
+      tryAnswerSequential(token, secrets, 0, approve, cheerVal)
+        .then(function (res) {
+          if (res.ok) {
+            if (res.status === 'APPROVED') {
+              showStatus({
+                emoji: '🌿',
+                tone: 'mint',
+                badge: '허락했어요',
+                title: '오늘만 쉬게 허락해 주셨어요',
+                body: nick + '님의 앱 잠금이 곧 풀려요. 내일은 다시 힘내서 공부할 수 있게 응원해 주세요.'
+              });
+            } else {
+              showStatus({
+                emoji: '🔥',
+                tone: 'yellow',
+                badge: '응원을 보냈어요',
+                title: '조금만 더 힘내라고 돌려보냈어요',
+                body: nick + '님에게 마음을 전했어요. 앱 잠금은 그대로 유지돼요.',
+                extra: cheerVal ? el('div', { className: 'cheer-bubble', text: '“' + cheerVal + '”' }) : null
+              });
+            }
+            return;
+          }
+
+          if (res.why === 'DONE') {
+            showDoneStatus(res.status, nick, data.animal, data.cheer);
+            return;
+          }
+          if (res.why === 'EXPIRED') {
+            showExpiredStatus();
+            return;
+          }
+          if (res.why === 'NOT_FOUND') {
+            showStatus({
+              emoji: '🔍',
+              tone: 'soft',
+              title: '요청을 찾을 수 없어요',
+              body: '링크가 맞는지 다시 확인해 주세요.'
+            });
+            return;
+          }
+          if (res.why === 'NOT_GUARDIAN') {
+            setBusy(false);
+            errSlot.appendChild(el('div', { className: 'inline-error' }, [
+              el('strong', { text: '처음 수락했던 휴대폰에서 열어 주세요' }),
+              el('div', {
+                text: '처음에 수락했던 휴대폰의 같은 인터넷 창에서만 답할 수 있어요. 다른 기기이거나 인터넷 기록을 지웠다면 ' + nick + '님에게 다시 연결해 달라고 해 주세요.'
+              })
+            ]));
+            return;
+          }
+
+          setBusy(false);
+          errSlot.appendChild(el('div', {
+            className: 'inline-error',
+            text: '답을 보내지 못했어요. 잠시 뒤 다시 눌러 주세요.'
+          }));
+        })
+        .catch(function () {
+          setBusy(false);
+          errSlot.appendChild(el('div', {
+            className: 'inline-error',
+            text: '연결이 잠깐 끊겼어요. 잠시 뒤 다시 눌러 주세요.'
+          }));
+        });
+    }
+
+    declineBtn.addEventListener('click', function () { submitAnswer(false); });
+    approveBtn.addEventListener('click', function () {
+      if (busy) return;
+      openApproveConfirm(nick, function () { submitAnswer(true); });
+    });
+
+    render([
+      el('div', { className: 'center' }, [
+        el('div', { className: 'avatar rose', text: animalOf(data.animal) }),
+        el('div', { className: 'badge rose', text: kind.badge }),
+        el('h1', { text: nick + '님이 ' + kind.title }),
+        el('p', { className: 'desc', text: '허락해 주셔야만 ' + nick + '님의 휴대폰 잠금이 풀려요. 어떻게 할까요?' })
+      ]),
+      el('div', { className: 'info-list' }, infoRows),
+      reasonText ? el('div', { className: 'reason-box' }, [
+        el('span', { className: 'reason-label', text: '적어 둔 이유' }),
+        el('span', { text: '“' + reasonText + '”' })
+      ]) : null,
+      el('div', { className: 'field' }, [
+        el('div', { className: 'field-head' }, [
+          el('label', { for: 'cheer-input', text: '돌려보낼 때 보낼 응원 한마디 (선택)' }),
+          cheerCounter
+        ]),
+        cheerInput,
+        chipRow
+      ]),
+      el('div', { className: 'actions' }, [declineBtn, approveBtn]),
+      errSlot
+    ]);
+  }
+
+  // ── 시작 ──
+  var params = new URLSearchParams(window.location.search);
+  var inviteToken = (params.get('g') || '').trim();
+  var requestToken = (params.get('r') || '').trim();
+
+  if (inviteToken) {
+    runInvite(inviteToken);
+  } else if (requestToken) {
+    runRequest(requestToken);
+  } else {
+    showLanding();
+  }
+})();
+</script>
+</body>
+</html>
